@@ -77,7 +77,7 @@ export default function ResultRow({ result, onCopy }: { result: BatchResult; onC
       <div className="min-w-0">
         <code className="block break-all font-mono text-sm font-medium">{result.normalized}</code>
         <p className="text-xs text-ink-muted">
-          Line {result.lineNumber}, {result.identifierType === 'UNKNOWN' ? 'type unknown' : result.identifierType}
+          Line {result.lineNumber}, {{ CIN: 'Company (CIN)', LLPIN: 'LLP (LLPIN)', UNKNOWN: 'type unknown' }[result.identifierType]}
           <span className={`ml-2 inline-flex items-center gap-1 font-semibold ${text}`}>
             <Icon size={13} aria-hidden="true" />{STATUS_LABELS[status]}
           </span>
@@ -86,8 +86,15 @@ export default function ResultRow({ result, onCopy }: { result: BatchResult; onC
       <button type="button" className="btn size-11 border-transparent! p-0" aria-label={`Copy ${result.normalized}`} onClick={() => onCopy(result.normalized)}>
         <Copy size={16} aria-hidden="true" />
       </button>
+      {result.isValid && (
+        <p className="col-span-full pt-1 text-sm">
+          {result.identifierType === 'CIN'
+            ? `${result.metadata.listingStatus}, ${result.metadata.stateName ?? 'state not mapped'}, incorporated ${result.metadata.incorporationYear}. ${result.metadata.companyType ?? 'Company type not mapped'}.`
+            : 'An LLPIN does not encode state, year or listing status.'}
+        </p>
+      )}
       {result.identifierType === 'UNKNOWN' ? (
-        <p className="col-span-full pb-1 text-sm text-ink-muted">Does not match a CIN or LLPIN shape. Check for missing or extra characters.</p>
+        <p className="col-span-full pb-1 text-sm text-ink-muted">This has {result.normalized.length} characters and matches neither format. A CIN has 21 and an LLPIN has 8.</p>
       ) : (
         <Details result={result} />
       )}

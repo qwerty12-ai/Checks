@@ -9,7 +9,7 @@ export function classifyIdentifier(input: string): IdentifierType {
 
   // A CIN has 21 characters. Keep malformed CIN-length
   // inputs classified as CIN so the validator can report issues.
-  if (normalized.length === 21) {
+  if (normalized.length === 21 || /^[LU]\d{5}/.test(normalized)) {
     return 'CIN'
   }
 

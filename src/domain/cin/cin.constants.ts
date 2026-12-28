@@ -1,4 +1,3 @@
-
 /**
  * CIN structural constants.
  *
@@ -27,6 +26,7 @@ export const CIN_COMPANY_TYPES = {
   GOI: 'Union Government company',
   SGC: 'State Government company',
   PLC: 'Public limited Indian non-government company',
+  OPC: 'One Person Company',
   PTC: 'Private limited Indian non-government company',
   FLC: 'Public limited foreign company incorporated in India',
   FTC: 'Private limited foreign company incorporated in India',

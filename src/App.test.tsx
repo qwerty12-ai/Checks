@@ -42,6 +42,16 @@ describe('App', () => {
     expect(screen.getByText('No invalid identifiers in this batch.')).toBeTruthy()
   })
 
+  it('names a one person company', async () => {
+    await validate('U72200KA2015OPC012345')
+    expect(screen.getByText(/One Person Company\./)).toBeTruthy()
+  })
+
+  it('says why a short CIN is wrong', async () => {
+    await validate('L17110MH1973PLC01978')
+    expect(screen.getByText(/received 20/)).toBeTruthy()
+  })
+
   it('copies an identifier', async () => {
     const user = await validate('AAA-1234')
     await user.click(button(/copy aaa-1234/i))
