@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../ai-chats";
 
 @theme {
   --color-brand: #0b5d52;
